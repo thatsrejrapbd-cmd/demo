@@ -1,13 +1,13 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Send, Bot, User, Sparkles, Loader2, BookOpenCheck } from 'lucide-react';
+import { Send, Bot, Loader2, Sparkles } from 'lucide-react';
 import { ChatMessage } from '../types';
 import { getGeminiResponse } from '../services/geminiService';
 
 const SUGGESTED_QUESTIONS = [
-  "হিসাববিজ্ঞানের স্বর্ণসূত্র (Golden Rules) কি?",
-  "Finance: অর্থের সময়মূল্য কেন গুরুত্বপূর্ণ?",
-  "ব্যবসায় সংগঠনের মূল ৩টি বৈশিষ্ট্য বল।",
-  "Marketing Mix (4P) কি?",
+  "অর্থের সময়মূল্য কি?",
+  "জাবেদা ও খতিয়ানের পার্থক্য",
+  "মার্কেটিং মিক্স (4P) কি?",
+  "অংশীদারি কারবারের বৈশিষ্ট্য"
 ];
 
 const AiTutor: React.FC = () => {
@@ -16,7 +16,7 @@ const AiTutor: React.FC = () => {
     {
       id: 'welcome',
       role: 'model',
-      text: 'হ্যালো! আমি তোমার পার্সোনাল কমার্স টিউটর। Accounting এর জাবেদা হোক বা Finance এর সূত্র, যা ইচ্ছা জিজ্ঞেস করো! 🚀',
+      text: 'হ্যালো! আমি ঢাকা সিটি কলেজের স্টুডেন্টদের জন্য স্পেশাল AI টিউটর। কমার্সের যেকোনো বিষয় নিয়ে প্রশ্ন করতে পারো।',
       timestamp: new Date()
     }
   ]);
@@ -46,7 +46,6 @@ const AiTutor: React.FC = () => {
     setLoading(true);
 
     try {
-      // Prepare history for API (last 10 messages for context)
       const history = messages.slice(-10).map(m => ({
         role: m.role,
         parts: [{ text: m.text }]
@@ -67,7 +66,7 @@ const AiTutor: React.FC = () => {
       const errorMsg: ChatMessage = {
         id: (Date.now() + 1).toString(),
         role: 'model',
-        text: 'দুঃখিত, কোনো একটি সমস্যা হয়েছে। আবার চেষ্টা করো।',
+        text: 'দুঃখিত, একটু সমস্যা হচ্ছে। আবার চেষ্টা করো।',
         timestamp: new Date(),
         isError: true
       };
@@ -78,36 +77,36 @@ const AiTutor: React.FC = () => {
   };
 
   return (
-    <div className="flex flex-col h-[calc(100vh-64px)] md:h-screen bg-gray-50">
+    <div className="flex flex-col h-[calc(100vh-64px)] md:h-screen bg-dark-bg text-gray-200 font-sans">
       {/* Header */}
-      <div className="bg-white border-b p-4 shadow-sm flex items-center justify-between sticky top-0 z-10">
+      <div className="bg-dark-card border-b border-dark-border p-4 flex items-center justify-between sticky top-0 z-10 shadow-lg shadow-black/50">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-600">
-            <Bot size={24} />
+          <div className="w-10 h-10 bg-neon-green/10 border border-neon-green/30 rounded-full flex items-center justify-center text-neon-green">
+            <Bot size={22} />
           </div>
           <div>
-            <h2 className="font-bold text-gray-800">নিনজা মেন্টর 🤖</h2>
-            <p className="text-xs text-emerald-600 font-medium">Always Online</p>
+            <h2 className="font-bold text-white text-base">স্মার্ট টিউটর</h2>
+            <p className="text-[11px] text-gray-400">সব সময় সাহায্যের জন্য প্রস্তুত</p>
           </div>
         </div>
       </div>
 
       {/* Messages Area */}
-      <div className="flex-1 overflow-y-auto p-4 space-y-4">
+      <div className="flex-1 overflow-y-auto p-4 space-y-6">
         {messages.map((msg) => (
           <div
             key={msg.id}
             className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
           >
             <div
-              className={`max-w-[85%] md:max-w-[70%] rounded-2xl p-4 shadow-sm ${
+              className={`max-w-[85%] md:max-w-[70%] p-4 rounded-2xl ${
                 msg.role === 'user'
-                  ? 'bg-emerald-600 text-white rounded-tr-none'
-                  : 'bg-white text-gray-800 border border-gray-100 rounded-tl-none'
-              } ${msg.isError ? 'bg-red-50 border-red-200 text-red-600' : ''}`}
+                  ? 'bg-neon-green/20 border border-neon-green/30 text-white rounded-br-sm'
+                  : 'bg-gray-900 border border-gray-800 text-gray-200 rounded-bl-sm'
+              } ${msg.isError ? 'border-neon-red/50 text-neon-red' : ''}`}
             >
               <div className="whitespace-pre-wrap text-sm leading-relaxed">{msg.text}</div>
-              <div className={`text-[10px] mt-2 opacity-60 ${msg.role === 'user' ? 'text-emerald-100' : 'text-gray-400'}`}>
+              <div className={`text-[10px] mt-2 opacity-50 ${msg.role === 'user' ? 'text-right' : 'text-left'}`}>
                 {msg.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
               </div>
             </div>
@@ -116,25 +115,25 @@ const AiTutor: React.FC = () => {
         
         {loading && (
           <div className="flex justify-start">
-            <div className="bg-white rounded-2xl rounded-tl-none p-4 shadow-sm border border-gray-100 flex items-center gap-2">
-              <Loader2 size={16} className="animate-spin text-emerald-600" />
-              <span className="text-xs text-gray-500">টাইপ করছে...</span>
+            <div className="bg-gray-900 border border-gray-800 p-4 rounded-2xl rounded-bl-sm flex items-center gap-3">
+              <Loader2 size={16} className="animate-spin text-neon-blue" />
+              <span className="text-xs text-gray-400 animate-pulse">উত্তর তৈরি হচ্ছে...</span>
             </div>
           </div>
         )}
         <div ref={messagesEndRef} />
       </div>
 
-      {/* Suggestions (Only show if few messages) */}
+      {/* Suggestions */}
       {messages.length < 3 && !loading && (
         <div className="px-4 pb-2">
-          <p className="text-xs text-gray-400 mb-2 pl-1">জনপ্রিয় প্রশ্ন:</p>
+          <p className="text-xs text-gray-500 mb-2 ml-1">সাজেশন:</p>
           <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
             {SUGGESTED_QUESTIONS.map((q, idx) => (
               <button
                 key={idx}
                 onClick={() => handleSend(q)}
-                className="flex-shrink-0 bg-white border border-emerald-100 text-emerald-700 text-xs px-3 py-2 rounded-full hover:bg-emerald-50 transition-colors whitespace-nowrap"
+                className="flex-shrink-0 bg-gray-900 border border-dark-border text-gray-300 text-xs px-4 py-2 rounded-full hover:border-neon-green hover:text-neon-green transition-all whitespace-nowrap"
               >
                 {q}
               </button>
@@ -144,7 +143,7 @@ const AiTutor: React.FC = () => {
       )}
 
       {/* Input Area */}
-      <div className="p-4 bg-white border-t sticky bottom-0">
+      <div className="p-4 bg-dark-card border-t border-dark-border sticky bottom-0">
         <div className="flex items-end gap-2 max-w-4xl mx-auto">
           <div className="relative flex-1">
             <textarea
@@ -156,15 +155,15 @@ const AiTutor: React.FC = () => {
                   handleSend();
                 }
               }}
-              placeholder="কি জানতে চাও? (e.g., জাবেদা কিভাবে করবো?)"
-              className="w-full bg-gray-50 border border-gray-200 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent resize-none max-h-32 min-h-[50px]"
+              placeholder="তোমার প্রশ্ন লিখো..."
+              className="w-full bg-black border border-gray-800 text-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-neon-green/50 focus:shadow-[0_0_15px_rgba(0,255,65,0.1)] transition-all resize-none font-sans"
               rows={1}
             />
           </div>
           <button
             onClick={() => handleSend()}
             disabled={!input.trim() || loading}
-            className="bg-emerald-600 text-white p-3 rounded-full hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-md active:scale-95 flex-shrink-0"
+            className="bg-neon-green text-black p-3 rounded-xl hover:bg-white disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-[0_0_10px_rgba(0,255,65,0.4)] flex-shrink-0"
           >
             <Send size={20} />
           </button>

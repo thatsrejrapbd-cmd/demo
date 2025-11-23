@@ -1,3 +1,4 @@
+
 export interface SubTopic {
   id: string;
   title: string;
@@ -25,4 +26,4 @@ export interface ChatMessage {
   isError?: boolean;
 }
 
-export type ViewState = 'dashboard' | 'syllabus' | 'tutor' | 'routine';
+export type ViewState = 'dashboard' | 'tutor' | 'routine';

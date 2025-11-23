@@ -1,32 +1,93 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="bn" class="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="https://cdn-icons-png.flaticon.com/512/2666/2666505.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Commerce Ninja: HSC '26</title>
+    <title>Commerce Ninja: System Override</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              neon: {
+                green: '#00ff41',
+                red: '#ff003c',
+                blue: '#00f3ff',
+                purple: '#bc13fe',
+              },
+              dark: {
+                bg: '#050505',
+                card: '#111111',
+                border: '#333333'
+              }
+            },
+            animation: {
+              'pulse-fast': 'pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            }
+          }
+        }
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
     <style>
       body {
         font-family: 'Hind Siliguri', sans-serif;
-        background-color: #f0fdf4; /* Light green tint */
+        background-color: #050505;
+        color: #e5e5e5;
+      }
+      .font-mono {
+        font-family: 'JetBrains Mono', monospace;
       }
       /* Custom scrollbar for webkit */
       ::-webkit-scrollbar {
-        width: 8px;
+        width: 6px;
       }
       ::-webkit-scrollbar-track {
-        background: #f1f1f1;
+        background: #050505;
       }
       ::-webkit-scrollbar-thumb {
-        background: #10b981;
-        border-radius: 4px;
+        background: #1f2937;
+        border-radius: 3px;
+        border: 1px solid #333;
       }
       ::-webkit-scrollbar-thumb:hover {
-        background: #059669;
+        background: #00ff41;
+      }
+      
+      /* Neon Glow Effects */
+      .glow-text {
+        text-shadow: 0 0 5px rgba(0, 255, 65, 0.5), 0 0 10px rgba(0, 255, 65, 0.3);
+      }
+      .glow-border {
+        box-shadow: 0 0 10px rgba(0, 255, 65, 0.1), inset 0 0 5px rgba(0, 255, 65, 0.05);
+      }
+      
+      /* REJ Animation */
+      @keyframes rej-flicker {
+        0%, 18%, 22%, 25%, 53%, 57%, 100% {
+            text-shadow:
+            0 0 4px #fff,
+            0 0 11px #fff,
+            0 0 19px #fff,
+            0 0 40px #bc13fe,
+            0 0 80px #bc13fe,
+            0 0 90px #bc13fe,
+            0 0 100px #bc13fe,
+            0 0 150px #bc13fe;
+        }
+        20%, 24%, 55% {       
+            text-shadow: none;
+        }
+      }
+      .neon-rej {
+        font-family: 'JetBrains Mono', monospace;
+        color: #fff;
+        animation: rej-flicker 2s infinite alternate;
       }
     </style>
   <script type="importmap">

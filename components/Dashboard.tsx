@@ -1,99 +1,108 @@
 import React from 'react';
 import { ViewState } from '../types';
-import { COMMERCE_SYLLABUS } from '../constants';
-import { TrendingUp, Target, Zap, ArrowRight, Quote } from 'lucide-react';
+import { Zap, ArrowRight, BookOpen, Star, Trophy, Sparkles } from 'lucide-react';
 
 interface DashboardProps {
   onNavigate: (view: ViewState) => void;
 }
 
 const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
-  // Simple check for total items (mock calculation based on stored data would be better in prod)
-  const totalTopics = COMMERCE_SYLLABUS.reduce((acc, sub) => 
-    acc + sub.chapters.reduce((cAcc, chap) => cAcc + chap.topics.length, 0), 0);
-  
-  // Retrieve completion count mock
-  const saved = localStorage.getItem('ninja_syllabus_progress');
-  const completedCount = saved ? Object.values(JSON.parse(saved)).filter(Boolean).length : 0;
-  const percentage = Math.round((completedCount / totalTopics) * 100) || 0;
-
   return (
-    <div className="p-4 pb-24 md:p-8 max-w-5xl mx-auto space-y-6">
+    <div className="p-4 pb-24 md:p-8 max-w-5xl mx-auto space-y-8 font-sans">
       
-      {/* Welcome Header */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-        <div>
-          <h1 className="text-2xl md:text-3xl font-bold text-gray-800">
-            স্বাগতম, <span className="text-emerald-600">Future Leader!</span> 👋
-          </h1>
-          <p className="text-gray-500 mt-1">HSC '26 মিশন: ঢাকা সিটি কলেজ</p>
-        </div>
-        <div className="bg-white px-4 py-2 rounded-full border border-gray-200 shadow-sm flex items-center gap-2">
-           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-           <span className="text-sm font-medium text-gray-600">৭২৫ দিন বাকি (আনুমানিক)</span>
-        </div>
+      {/* Header */}
+      <div className="flex flex-col gap-2 border-l-4 border-neon-green pl-6 py-2">
+        <h1 className="text-3xl md:text-4xl font-bold text-white tracking-tight">
+          স্বাগতম, <span className="text-neon-green">ফিউচার লিডার!</span>
+        </h1>
+        <p className="text-gray-400 text-sm md:text-base">
+          ঢাকা সিটি কলেজের কমার্স স্টুডেন্টদের আল্টিমেট স্টাডি হাব। এইচএসসি ২০২৬ প্রস্তুতি হোক স্মার্ট।
+        </p>
       </div>
 
-      {/* Quote Card */}
-      <div className="bg-gradient-to-br from-indigo-600 to-violet-600 rounded-2xl p-6 text-white shadow-lg relative overflow-hidden">
-        <Quote className="absolute top-4 right-4 text-white/10" size={64} />
-        <p className="text-lg md:text-xl font-medium relative z-10 leading-relaxed">
-          "সাফল্য কোনো দুর্ঘটনা নয়। এটি কঠোর পরিশ্রম, অধ্যবসায়, শেখার আগ্রহ এবং ত্যাগের ফল।"
-        </p>
-        <p className="mt-3 text-white/70 text-sm font-light">— পেলে</p>
+      {/* Hero Card */}
+      <div className="bg-dark-card border border-neon-purple/30 p-6 rounded-2xl relative overflow-hidden group">
+        <div className="absolute top-0 right-0 w-32 h-32 bg-neon-purple/20 rounded-full blur-3xl -mr-16 -mt-16"></div>
+        
+        <div className="relative z-10">
+          <div className="flex items-center gap-2 mb-3 text-neon-purple">
+            <Sparkles size={18} className="animate-pulse" />
+            <span className="text-xs font-bold tracking-widest uppercase">ডেইলি মোটিভেশন</span>
+          </div>
+          <h2 className="text-xl md:text-2xl font-bold text-gray-100 mb-3 leading-relaxed">
+            "সাফল্য কোনো দুর্ঘটনা নয়, এটি কঠোর পরিশ্রম, অধ্যবসায় এবং শেখার ফল।"
+          </h2>
+          <p className="text-gray-400 text-sm">
+            তোমার আজকের ছোট ছোট প্রচেষ্টা আগামীকালের বড় সাফল্যের ভিত্তি। সময় নষ্ট না করে ফোকাস ধরে রাখো।
+          </p>
+        </div>
       </div>
 
       {/* Stats Grid */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-xl border border-gray-100 shadow-sm">
-          <div className="w-10 h-10 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center mb-3">
-            <Target size={20} />
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+        {/* Card 1 */}
+        <div className="bg-dark-card p-5 rounded-xl border border-dark-border hover:border-neon-green/50 transition-colors group cursor-default">
+          <div className="flex justify-between items-start mb-4">
+            <div className="p-2 bg-gray-900 rounded-lg text-gray-400 group-hover:text-neon-green transition-colors">
+              <BookOpen size={20} />
+            </div>
           </div>
-          <p className="text-gray-500 text-xs">সিলেবাস সম্পন্ন</p>
-          <h3 className="text-2xl font-bold text-gray-800">{percentage}%</h3>
+          <h3 className="text-2xl font-bold text-white">প্রস্তুতি</h3>
+          <p className="text-xs text-gray-500 mt-1">লজিক দিয়ে পড়ো</p>
         </div>
         
-        <div className="bg-white p-5 rounded-xl border border-gray-100 shadow-sm">
-          <div className="w-10 h-10 bg-orange-50 text-orange-600 rounded-lg flex items-center justify-center mb-3">
-            <Zap size={20} />
+        {/* Card 2 */}
+        <div className="bg-dark-card p-5 rounded-xl border border-dark-border hover:border-neon-blue/50 transition-colors group cursor-default">
+          <div className="flex justify-between items-start mb-4">
+            <div className="p-2 bg-gray-900 rounded-lg text-gray-400 group-hover:text-neon-blue transition-colors">
+              <Zap size={20} />
+            </div>
           </div>
-          <p className="text-gray-500 text-xs">স্ট্রিক (Streak)</p>
-          <h3 className="text-2xl font-bold text-gray-800">৩ দিন 🔥</h3>
+          <h3 className="text-2xl font-bold text-white">এনার্জি</h3>
+          <p className="text-xs text-neon-blue mt-1">ব্রেক নিয়ে পড়ো</p>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-gray-100 shadow-sm col-span-2 md:col-span-2 flex flex-col justify-center items-start">
-           <h4 className="font-bold text-gray-800 mb-2">আজকের হ্যাক 💡</h4>
-           <p className="text-xs text-gray-600 leading-snug">
-             অ্যাকাউন্টিং করার সময় 'জাবেদা' মুখস্থ না করে, "কেন ডেবিট বা ক্রেডিট হলো" - এই কারণটা খুঁজবে। বেসিক স্ট্রং হবে।
+        {/* Card 3 - Quick Tip */}
+        <div className="col-span-2 md:col-span-1 bg-gradient-to-br from-gray-900 to-black p-5 rounded-xl border border-dark-border flex flex-col justify-center relative overflow-hidden">
+           <div className="absolute top-0 right-0 p-3 opacity-10">
+             <Trophy size={50} className="text-white" />
+           </div>
+           <h4 className="text-neon-blue font-bold text-sm mb-2 uppercase tracking-wider flex items-center gap-2">
+             <Star size={14} fill="currentColor" /> কুইক টিপস
+           </h4>
+           <p className="text-xs text-gray-400 leading-relaxed">
+             ফিন্যান্সের ম্যাথ করার সময় সুত্রের লজিক বুঝার চেষ্টা করো, শুধু মুখস্থ করলে ভুলে যাবে।
            </p>
         </div>
       </div>
 
-      {/* Action Cards */}
-      <div className="grid md:grid-cols-2 gap-6">
-        <div 
-          onClick={() => onNavigate('syllabus')}
-          className="group bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-md transition-all cursor-pointer relative overflow-hidden"
-        >
-          <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-50 rounded-full -mr-10 -mt-10 transition-transform group-hover:scale-110"></div>
-          <h3 className="text-lg font-bold text-gray-800 mb-2 relative z-10">সিলেবাস কভার করো</h3>
-          <p className="text-gray-500 text-sm mb-4 relative z-10">তোমার বাকি টপিকগুলো দেখে নাও এবং চেকলিস্ট পূরণ করো।</p>
-          <div className="flex items-center text-emerald-600 font-medium text-sm relative z-10">
-            শুরু করি <ArrowRight size={16} className="ml-1 group-hover:translate-x-1 transition-transform" />
-          </div>
-        </div>
-
-        <div 
+      {/* Action Buttons */}
+      <div className="grid md:grid-cols-2 gap-4">
+        <button 
            onClick={() => onNavigate('tutor')}
-           className="group bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-md transition-all cursor-pointer relative overflow-hidden"
+           className="group bg-dark-card p-6 rounded-xl border border-dark-border hover:border-neon-green hover:bg-neon-green/5 transition-all relative overflow-hidden text-left"
         >
-          <div className="absolute top-0 right-0 w-32 h-32 bg-purple-50 rounded-full -mr-10 -mt-10 transition-transform group-hover:scale-110"></div>
-          <h3 className="text-lg font-bold text-gray-800 mb-2 relative z-10">AI টিউটরের সাহায্য নাও</h3>
-          <p className="text-gray-500 text-sm mb-4 relative z-10">পড়তে গিয়ে আটকে গেছো? নিনজা মেন্টরকে প্রশ্ন করো।</p>
-           <div className="flex items-center text-purple-600 font-medium text-sm relative z-10">
-            কথা বলি <ArrowRight size={16} className="ml-1 group-hover:translate-x-1 transition-transform" />
+          <div className="flex items-center justify-between mb-2">
+             <h3 className="text-lg font-bold text-white group-hover:text-neon-green transition-colors">
+               AI টিউটর এর সাহায্য নাও
+             </h3>
+             <ArrowRight size={20} className="text-gray-600 group-hover:text-neon-green group-hover:translate-x-1 transition-all" />
           </div>
-        </div>
+          <p className="text-gray-500 text-sm">যেকোনো জটিল টপিক সহজ করে বুঝে নাও।</p>
+        </button>
+
+        <button 
+           onClick={() => onNavigate('routine')}
+           className="group bg-dark-card p-6 rounded-xl border border-dark-border hover:border-neon-blue hover:bg-neon-blue/5 transition-all relative overflow-hidden text-left"
+        >
+           <div className="flex items-center justify-between mb-2">
+             <h3 className="text-lg font-bold text-white group-hover:text-neon-blue transition-colors">
+               পড়ার রুটিন তৈরি করো
+             </h3>
+             <ArrowRight size={20} className="text-gray-600 group-hover:text-neon-blue group-hover:translate-x-1 transition-all" />
+          </div>
+          <p className="text-gray-500 text-sm">তোমার সময় অনুযায়ী সেরা রুটিন জেনারেট করো।</p>
+        </button>
       </div>
 
     </div>
